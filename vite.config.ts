@@ -32,6 +32,6 @@ export default defineConfig({
   },
   ssr: {
     // Пакеты с CSS и ESM-only зависимостями собираются вместе с SSR-бандлом.
-    noExternal: ["@fontsource-variable/inter"],
+    noExternal: ["@fontsource-variable/inter", "@fontsource-variable/inter-tight"],
   },
 });

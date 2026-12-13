@@ -1,53 +1,49 @@
 import { Link } from "react-router-dom";
-import { Mail } from "lucide-react";
-import { productNav, platformLinks } from "@/data/navigation";
-import { mailtoHref, SALES_EMAIL } from "@/lib/lead";
-import { useDemoModal } from "./DemoModal";
-import { Logo } from "./Logo";
+import { APP_URL, CONTACT_EMAIL } from "@/lib/site";
+import { Logo } from "@/components/site/ui";
 
 const columns = [
-  { title: "Платформа", links: productNav.map(({ label, href }) => ({ label, href })) },
-  { title: "Как устроено", links: platformLinks },
-  { title: "Компания", links: [
-    { label: "Внедрение", href: "/implementation" },
-    { label: "Цены", href: "/pricing" },
-    { label: "Политика конфиденциальности", href: "/privacy" },
-  ] },
+  { title: "Платформа", links: [{ label: "Академия", href: "/academy" }, { label: "Работа", href: "/talent" }, { label: "Открыть приложение", href: APP_URL }] },
+  { title: "Для кого", links: [{ label: "Компаниям", href: "/employers" }, { label: "Колледжам и вузам", href: "/education" }] },
+  { title: "Guestra", links: [{ label: "О нас", href: "/about" }, { label: "Политика конфиденциальности", href: "/privacy" }] },
 ];
 
-export const Footer = () => {
-  const { open } = useDemoModal();
-  return (
-    <footer className="site-footer ink border-t border-white/10">
-      <div className="container-wide px-5 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div>
-            <Link to="/" aria-label="Guestra, на главную"><Logo light /></Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              PMS, CRM и AI-администратор для отелей, загородных комплексов и сетей.
-            </p>
-            <div className="mt-6 flex flex-col items-start gap-3">
-              <a href={mailtoHref("Вопрос о Guestra")} className="inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-white/80">
-                <Mail className="h-4 w-4 text-white/60" /> {SALES_EMAIL}
-              </a>
-              <button onClick={(event) => open("demo", event.currentTarget)} className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10">
-                Запросить демо
-              </button>
-            </div>
+export const Footer = () => (
+  <footer className="bg-canvas pb-10 pt-20">
+    <div className="wrap">
+      <div className="grid gap-12 border-t border-black/10 pt-12 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-mute">Обучение и работа в гостеприимстве.</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-4 inline-block text-[15px] font-medium underline-offset-4 hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+        </div>
+        {columns.map((col) => (
+          <div key={col.title}>
+            <p className="text-sm text-mute">{col.title}</p>
+            <ul className="mt-4 grid gap-3">
+              {col.links.map((link) => (
+                <li key={link.href}>
+                  {/^https?:/.test(link.href) ? (
+                    <a href={link.href} className="text-[15px] font-medium hover:text-mute">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className="text-[15px] font-medium hover:text-mute">
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-          {columns.map((column) => <nav key={column.title} aria-label={column.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">{column.title}</h2>
-            <ul className="mt-4 space-y-2.5">{column.links.map((link) => <li key={link.href}>
-              <Link to={link.href} className="text-sm text-white/75 transition hover:text-white">{link.label}</Link>
-            </li>)}</ul>
-          </nav>)}
-        </div>
-        <div className="footer-wordmark" aria-hidden="true">Guestra<span>.</span></div>
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Guestra</span>
-          <span>Интерфейсы на сайте показаны на примерах с условными данными</span>
-        </div>
+        ))}
       </div>
-    </footer>
-  );
-};
+      <div className="mt-16 flex flex-col gap-2 text-[13px] text-mute sm:flex-row sm:items-center sm:justify-between">
+        <p lang="en">Building the future of hospitality talent.</p>
+        <p>© {new Date().getFullYear()} Guestra</p>
+      </div>
+    </div>
+  </footer>
+);

@@ -16,6 +16,9 @@ Object.defineProperty(window, "matchMedia", {
   }),
 });
 
+// jsdom не умеет canvas: WebGL-шар и карта преломления просто не включаются.
+Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { writable: true, value: () => null });
+
 Object.defineProperty(window, "IntersectionObserver", {
   writable: true,
   value: class IntersectionObserver {

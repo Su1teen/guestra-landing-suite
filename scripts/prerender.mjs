@@ -1,6 +1,6 @@
 // Пререндер: после `vite build` и SSR-сборки entry-server превращает каждый маршрут в статический HTML.
 // Результат: dist/index.html, dist/<route>.html, dist/404.html и dist/sitemap.xml.
-// Cloudflare отдаёт /crm из crm.html (html_handling = "auto-trailing-slash"), а неизвестные адреса — 404.html с кодом 404.
+// Cloudflare отдаёт /academy из academy.html (html_handling = "auto-trailing-slash"), а неизвестные адреса — 404.html с кодом 404.
 import { readFile, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
@@ -23,15 +23,22 @@ const organization = {
   email: "sales@guestra.org",
 };
 
-const software = {
+const website = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": "WebSite",
   name: "Guestra",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  description: "PMS, CRM и AI-администратор для отелей, загородных комплексов и сетей.",
   url: SITE_URL,
   inLanguage: "ru",
+  description: "Обучение и работа в гостеприимстве: Guestra Academy и Guestra Talent.",
+};
+
+const academy = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Guestra Academy",
+  url: `${SITE_URL}/academy`,
+  parentOrganization: { "@type": "Organization", name: "Guestra", url: SITE_URL },
+  description: "Обучение работе в отелях и ресторанах: уроки по стандартам сервиса, практика с гостями, экзамены и профиль навыков.",
 };
 
 const page = ({ url, title, description, og, html, jsonLd = [] }) => {
@@ -54,12 +61,10 @@ const page = ({ url, title, description, og, html, jsonLd = [] }) => {
   return out.replace("<!--app-html-->", html);
 };
 
-const homeFaq = (await import(pathToFileURL(ssrEntry).href)).homeFaqJsonLd;
-
 for (const route of siteRoutes) {
   const url = `${SITE_URL}${route.path === "/" ? "/" : route.path}`;
   const slug = route.path === "/" ? "home" : route.path.slice(1);
-  const jsonLd = route.path === "/" ? [organization, software, ...(homeFaq ? [homeFaq] : [])] : [organization];
+  const jsonLd = route.path === "/" ? [organization, website, academy] : route.path === "/academy" ? [organization, academy] : [organization];
   const html = page({ url, title: route.title, description: route.description, og: `${SITE_URL}/og/${slug}.png`, html: render(route.path), jsonLd });
   const file = route.path === "/" ? "index.html" : `${slug}.html`;
   await writeFile(path.join(dist, file), html);

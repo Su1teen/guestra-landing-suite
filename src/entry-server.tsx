@@ -12,8 +12,3 @@ export const render = (url: string) =>
       <AppRoutes />
     </StaticRouter>,
   );
-
-import { homeFaq } from "./data/faq";
-import { faqJsonLd } from "./components/shared/FaqList";
-
-export const homeFaqJsonLd = faqJsonLd(homeFaq);

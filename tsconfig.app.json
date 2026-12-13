@@ -27,5 +27,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "worker"]
+  "include": ["src", "worker"],
+  "exclude": ["src/legacy"]
 }

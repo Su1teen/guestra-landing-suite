@@ -1,24 +1,17 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { productNav } from "@/data/navigation";
+import { ButtonLink, StartLearning } from "@/components/site/ui";
 
 const NotFound = () => (
-  <main className="bg-background px-5 pb-24 pt-32 sm:px-8 md:pt-40">
-    <div className="container-tight max-w-3xl">
-      <p className="eyebrow">Ошибка 404</p>
-      <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Такой страницы нет</h1>
-      <p className="lede mt-5">Возможно, ссылка устарела. Начните с главной или выберите раздел платформы.</p>
-      <Link to="/" className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:underline">На главную <ArrowRight className="h-4 w-4" /></Link>
-      <ul className="mt-12 grid gap-2 sm:grid-cols-2">
-        {productNav.map((item) => (
-          <li key={item.href}>
-            <Link to={item.href} className="block rounded-xl border border-border p-4 transition hover:border-primary/30">
-              <span className="font-semibold">{item.label}</span>
-              <span className="mt-0.5 block text-sm text-muted-foreground">{item.description}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+  <main className="flex min-h-[80svh] items-center pb-20 pt-36">
+    <div className="wrap flex flex-col items-center text-center">
+      <span className="orb h-20 w-20 opacity-60 grayscale" aria-hidden />
+      <h1 className="display mt-10 text-[clamp(2.5rem,6vw,4.5rem)]">Такой страницы нет</h1>
+      <p className="lead mt-5 max-w-lg">Возможно, она была на прежнем сайте Guestra. Теперь здесь Академия и Работа.</p>
+      <div className="mt-9 flex flex-wrap justify-center gap-3">
+        <ButtonLink to="/" variant="soft">
+          На главную
+        </ButtonLink>
+        <StartLearning />
+      </div>
     </div>
   </main>
 );

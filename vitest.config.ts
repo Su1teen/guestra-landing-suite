@@ -9,6 +9,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}", "worker/**/*.test.ts"],
+    exclude: ["src/legacy/**", "node_modules/**"],
   },
   resolve: {
     alias: {

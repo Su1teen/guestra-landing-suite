@@ -1,6 +1,6 @@
 export const SALES_EMAIL = "sales@guestra.org";
 
-export type LeadIntent = "demo" | "integration" | "voice" | "pricing";
+export type LeadIntent = "employer" | "education" | "demo" | "integration" | "voice" | "pricing";
 
 export interface LeadPayload {
   name: string;
@@ -52,4 +52,4 @@ export const submitLead = async (payload: LeadPayload) => {
   if (!body.ok) throw new Error("lead: rejected");
 };
 
-export const mailtoHref = (subject = "Демо Guestra") => `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}`;
+export const mailtoHref = (subject = "Guestra") => `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}`;

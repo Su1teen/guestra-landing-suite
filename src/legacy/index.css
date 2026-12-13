@@ -1,0 +1,245 @@
+@import "./design.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Guestra Design System - Hospitality Operating System */
+
+@layer base {
+  :root {
+    --background: 42 33% 97%;
+    --background-alt: 40 24% 92%;
+    --foreground: 218 38% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 38% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 38% 17%;
+
+    --primary: 219 61% 39%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 219 57% 31%;
+
+    --secondary: 40 24% 92%;
+    --secondary-foreground: 218 38% 17%;
+
+    --muted: 40 16% 90%;
+    --muted-foreground: 216 12% 39%;
+
+    --accent: 218 33% 93%;
+    --accent-foreground: 219 61% 35%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 16% 81%;
+    --input: 40 16% 81%;
+    --ring: 219 61% 39%;
+
+    --radius: 0.5rem;
+
+    /* Product status colors, separate from the marketing surfaces. */
+    --violet: 259 25% 43%;
+    --emerald: 161 42% 30%;
+    --amber: 29 67% 36%;
+    --rose: 349 48% 42%;
+    --cyan: 193 47% 32%;
+    --whatsapp: 142 70% 45%;
+
+    /* Dark surfaces */
+    --ink: 219 45% 17%;
+    --ink-2: 219 39% 21%;
+    --ink-3: 219 32% 25%;
+    --ink-border: 219 25% 33%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 222 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 33% 97%;
+    --sidebar-accent-foreground: 224 44% 9%;
+    --sidebar-border: 220 16% 91%;
+    --sidebar-ring: 222 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-semibold text-foreground;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section {
+    @apply px-5 py-16 sm:px-8 md:py-24 lg:py-28;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-[1360px];
+  }
+
+  .container-tight {
+    @apply mx-auto w-full max-w-[1040px];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+
+  .module-tag {
+    @apply flex flex-wrap items-center text-[10.5px] font-semibold uppercase tracking-[0.14em] text-primary;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ink .module-tag {
+    color: #bfd0e8;
+  }
+
+  .eyebrow-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-primary;
+  }
+
+  .headline {
+    @apply text-balance text-3xl font-medium leading-[1.1] tracking-[-0.04em] sm:text-4xl md:text-[2.8rem];
+  }
+
+  .headline-xl {
+    @apply text-balance text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[4.5rem];
+  }
+
+  .lede {
+    @apply text-balance text-base leading-relaxed text-muted-foreground sm:text-lg;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Product window surfaces */
+  .window {
+    @apply rounded-2xl border border-border/80 bg-white text-foreground shadow-[0_2px_3px_rgba(27,41,62,0.03),0_16px_36px_-22px_rgba(27,41,62,0.24)];
+  }
+
+  .window-dark {
+    @apply rounded-2xl border border-white/15 bg-[hsl(var(--ink-2))] text-white shadow-[0_16px_36px_-22px_rgba(27,41,62,0.3)];
+  }
+
+  .glass {
+    @apply border border-white/60 bg-white/70 shadow-[0_8px_30px_-12px_rgba(16,24,40,0.25)] backdrop-blur-xl;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-white/[0.06] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl;
+  }
+
+  .ink {
+    background-color: hsl(var(--ink));
+    color: white;
+  }
+
+  .ink .eyebrow {
+    color: #bfd0e8;
+  }
+
+  .ink .eyebrow-dot {
+    background-color: #bfd0e8;
+  }
+
+  .ink h1, .ink h2, .ink h3, .ink h4 {
+    color: white;
+  }
+
+  .ink .lede {
+    color: hsl(220 15% 70%);
+  }
+
+  .grid-bg { background: none; }
+
+  .grid-bg-dark { background: none; }
+
+  .gradient-text {
+    color: hsl(var(--primary));
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dash-flow {
+    stroke-dasharray: 6 8;
+    animation: dash-flow 1.4s linear infinite;
+  }
+
+  @keyframes dash-flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
+  .caret::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: caret 1s steps(2) infinite;
+  }
+
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+
+  /* Enhanced reduced-motion for Framer Motion components */
+  @media (prefers-reduced-motion: reduce) {
+    [style*="transform"],
+    [style*="opacity"] {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Improved tablet breakpoints */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .headline {
+      font-size: 2rem;
+    }
+    .headline-xl {
+      font-size: 2.5rem;
+    }
+  }
+}

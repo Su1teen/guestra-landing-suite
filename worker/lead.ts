@@ -58,6 +58,8 @@ export const validateLead = (input: unknown): Validation => {
 };
 
 const intentLabels: Record<string, string> = {
+  employer: "Компания: пилот Академии",
+  education: "Учебное заведение: партнёрство",
   demo: "Демо",
   integration: "Подключение и интеграции",
   voice: "Голосовой AI-агент",
@@ -72,7 +74,7 @@ export const buildLeadEmail = (lead: Lead, meta: { country?: string; receivedAt:
     ["Имя", lead.name],
     ["Почта", lead.email],
     ["Телефон", lead.phone],
-    ["Отель или компания", lead.company],
+    ["Организация", lead.company],
     ["Номерной фонд", lead.rooms],
     ["Роль", lead.role],
     ["Комментарий", lead.message],

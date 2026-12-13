@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestra: план нового сайта</title>
+<meta name="claude:search" content="План переделки сайта Guestra под направление обучения и карьеры в гостеприимстве: позиционирование, карта страниц, блоки главной с черновыми текстами, дизайн-система со стеклом и преломлением, этапы работ. Вверху живой пример первого экрана: стеклянная линза, которую можно двигать по иллюстрации отеля в горах, и мини-тренажёр с ответом гостю. Похоже на дизайн-бриф или проектную записку студии.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F7,#000);--sf:light-dark(#fff,#161618);--ink:light-dark(#1D1D1F,#F5F5F7);
+--mu:light-dark(#6E6E73,#98989D);--ln:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));
+--soft:light-dark(rgba(0,0,0,.04),rgba(255,255,255,.06));--ice:#5CC8FF;--btn:light-dark(#1D1D1F,#F5F5F7);--onbtn:light-dark(#fff,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.2vw,48px);max-width:18ch}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.w{max-width:1200px;margin-inline:auto}
+.mu{color:var(--mu)}
+.sm{font-size:14px}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:60ch;color:var(--mu);margin-top:16px}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding-block:12px;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--soft)}
+.scroll a:hover{background:var(--ln)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--ln);padding-inline:max(5vw,16px)}
+@media(max-width:900px){nav.top{position:static}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.intro h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.04em}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+.sum{display:grid;gap:10px}
+.sum div{display:flex;gap:12px;align-items:baseline}
+.sum b{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ice);transform:translateY(-1px)}
+
+/* hero mock */
+.stage{position:relative;margin-top:clamp(28px,4vw,48px);border-radius:28px;overflow:hidden;height:clamp(520px,64vh,640px);background:#CFE7F6;isolation:isolate;touch-action:none}
+.stage svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gnav{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));height:58px;border-radius:999px;display:flex;align-items:center;gap:6px;padding:0 8px 0 20px;color:#1D1D1F;font-size:15px;font-weight:500;z-index:3}
+.gnav .logo{font:700 19px "Inter Tight",sans-serif;letter-spacing:-.03em;margin-right:auto;display:flex;align-items:center;gap:8px}
+.gnav .dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#9BE0FF 30%,#5CC8FF 62%,#2C8FC2 100%)}
+.gnav span.l{padding:8px 12px;border-radius:999px}
+.gnav .cta{background:#1D1D1F;color:#fff;border-radius:999px;padding:11px 18px;white-space:nowrap}
+@media(max-width:760px){.gnav span.l{display:none}}
+.hcopy{position:absolute;left:clamp(20px,5vw,64px);top:clamp(104px,15vh,150px);max-width:min(560px,calc(100% - 40px));color:#1D1D1F;z-index:2}
+@media(min-width:900px){.hcopy{max-width:46%}}
+.hcopy h1{font-size:clamp(40px,5.2vw,68px);letter-spacing:-.045em;line-height:1}
+.hcopy p{margin-top:18px;font-size:clamp(17px,1.5vw,19px);color:#3A3A3F;max-width:44ch}
+.hbtn{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.hbtn span{border-radius:999px;padding:13px 22px;font-weight:600;font-size:16px}
+.hbtn .p{background:#1D1D1F;color:#fff}
+.hbtn .s{color:#1D1D1F}
+.glass{background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px rgba(20,40,60,.14);
+backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8)}
+.lens{position:absolute;width:176px;height:176px;border-radius:50%;z-index:4;cursor:grab;
+background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.55),rgba(255,255,255,0) 34%),radial-gradient(circle at 70% 85%,rgba(92,200,255,.28),rgba(92,200,255,0) 45%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -8px 18px rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.5),0 18px 40px rgba(20,40,60,.22)}
+.lens:active{cursor:grabbing}
+.lens:focus-visible,.opt:focus-visible,button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.chip{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);z-index:3;border-radius:22px;padding:14px 18px;color:#1D1D1F;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
+.chip i{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#9BE0FF 32%,#5CC8FF 64%,#2C8FC2 100%)}
+.chip b{display:block;font-size:15px}.chip small{font-size:13px;color:#3A3A3F}
+.hint{position:absolute;left:16px;bottom:14px;z-index:3;font-size:13px;color:#2F3A44;background:rgba(255,255,255,.6);padding:6px 12px;border-radius:999px}
+.refract .glass,.refract .lens{backdrop-filter:var(--rf);-webkit-backdrop-filter:none}
+@media(prefers-reduced-transparency:reduce){.glass,.lens{backdrop-filter:none!important;background:rgba(255,255,255,.94)}}
+@media(max-width:600px){.chip{display:none}.lens{width:132px;height:132px}}
+
+/* generic */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--sf);border-radius:24px;padding:clamp(20px,2.4vw,32px)}
+.card p+p,.card h3+p{margin-top:10px}
+.rows{margin-top:32px;border-top:1px solid var(--ln)}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--ln)}
+.row>div:first-child{font-weight:600}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+.q{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.025em;line-height:1.15;font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mu);margin-left:8px;vertical-align:middle;letter-spacing:0}
+.tag.ice{background:var(--ice);color:#000}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:32px;border-radius:24px;overflow:hidden;background:var(--sf)}
+.swap div{padding:16px 22px;border-bottom:1px solid var(--ln)}
+.swap div:nth-child(odd){color:var(--mu);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mu) 50%,transparent)}
+.swap .h{text-decoration:none!important;font-weight:600;color:var(--ink)!important;background:var(--soft)}
+@media(max-width:640px){.swap{grid-template-columns:minmax(0,1fr)}.swap div:nth-child(even){padding-top:0}.swap div:nth-child(odd){border-bottom:0}.swap .h:nth-child(2){display:none}}
+
+/* site map */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+@media(max-width:980px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}}
+.pg{background:var(--sf);border-radius:20px;padding:20px}
+.pg code{font-size:13px;color:var(--mu)}
+.pg h3{margin:6px 0 8px;font-size:19px}
+.pg p{font-size:15px;color:var(--mu)}
+.pg.main{grid-column:span 2;background:var(--btn);color:var(--onbtn)}
+.pg.main p,.pg.main code{color:color-mix(in srgb,var(--onbtn) 70%,transparent)}
+@media(max-width:520px){.pg.main{grid-column:auto}}
+
+/* home blocks */
+.blk{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:28px 0;border-bottom:1px solid var(--ln)}
+.blk:first-child{border-top:1px solid var(--ln)}
+.blk .nm{font-weight:600}
+.blk .nm small{display:block;font-weight:400;color:var(--mu);font-size:14px;margin-top:4px}
+.blk ul{margin:12px 0 0;padding-left:20px;color:var(--mu)}
+.blk li+li{margin-top:4px}
+.blk .vis{margin-top:12px;font-size:15px;color:var(--mu);padding-left:14px;border-left:2px solid var(--ice)}
+@media(max-width:760px){.blk{grid-template-columns:minmax(0,1fr)}}
+
+/* practice demo */
+.dark{background:#000;color:#F5F5F7}
+.dark .lead,.dark .mu{color:#98989D}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:36px;align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#161618;border-radius:28px;padding:20px}
+.msg{background:#2C2C2E;border-radius:20px 20px 20px 6px;padding:14px 16px;max-width:92%}
+.meta{font-size:13px;color:#98989D;margin-bottom:8px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:#1F1F22;border-radius:18px;padding:14px 16px;border:1.5px solid transparent;font-size:16px;line-height:1.45;color:#F5F5F7}
+.opt:hover{background:#26262A}
+.opt[aria-pressed=true]{border-color:var(--ice)}
+.verdict{border-radius:24px;padding:24px;background:#161618;min-height:200px}
+.verdict .q{color:#F5F5F7}
+.verdict .ok{color:var(--ice)}
+
+/* steps */
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px}
+.steps span{background:var(--sf);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px}
+.steps i{color:var(--mu);font-style:normal}
+.steps .on{background:var(--ice);color:#000}
+
+/* tokens */
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sw div{width:108px}
+.sw b{display:block;height:56px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln)}
+.sw small{display:block;margin-top:6px;font-size:13px;color:var(--mu)}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:860px){.lvl{grid-template-columns:minmax(0,1fr)}}
+
+/* phases */
+.ph{display:grid;gap:10px;margin-top:32px}
+.ph div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:20px;align-items:baseline;background:var(--sf);border-radius:18px;padding:18px 22px}
+.ph b{font-family:"Inter Tight",sans-serif;font-size:18px;letter-spacing:-.02em}
+.ph em{font-style:normal;color:var(--mu);font-size:14px;white-space:nowrap}
+@media(max-width:760px){.ph div{grid-template-columns:minmax(0,1fr);gap:4px}}
+footer{padding:40px max(5vw,16px) 64px;color:var(--mu);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="w scroll">
+<a href="#idea">Идея</a><a href="#voice">Тексты</a><a href="#map">Страницы</a><a href="#home">Главная</a><a href="#pages">Внутренние</a><a href="#design">Дизайн</a><a href="#code">Код</a><a href="#steps">Этапы</a><a href="#ask">Решения</a>
+</div></nav>
+
+<header class="band" style="padding-bottom:0">
+<div class="w">
+<div class="intro">
+<div>
+<p class="mu sm">Guestra · план сайта · 13 декабря 2026</p>
+<h1 style="margin-top:12px">guestra.org теперь про людей, а не про софт для отелей</h1>
+</div>
+<div class="sum">
+<div><b></b><p>Сайт говорит об одном: <strong>учиться работе в гостеприимстве и находить работу</strong>. PMS, CRM и AI-администратор уходят с сайта, их код остаётся в репозитории.</p></div>
+<div><b></b><p>Шесть страниц вместо четырнадцати. Старые адреса переадресуются на главную.</p></div>
+<div><b></b><p>Стиль — «Стекло» из приложения Академии: светлый фон Apple, стекло только поверх живого изображения, один голубой шар.</p></div>
+<div><b></b><p>Четыре решения приняты, они <a href="#ask">в конце страницы</a>. Главное: кнопки ведут прямо в приложение, а визуал строим на настоящих экранах Академии.</p></div>
+</div>
+</div>
+
+<div class="stage" id="stage" aria-label="Пример первого экрана нового сайта">
+<svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D8F2"/><stop offset=".6" stop-color="#DCEFF9"/><stop offset="1" stop-color="#F3F8FB"/></linearGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7BED1"/><stop offset="1" stop-color="#C9D8E4"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E8DA6"/><stop offset="1" stop-color="#93AEC2"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3B4C"/><stop offset=".55" stop-color="#3E6782"/><stop offset="1" stop-color="#7CC9EE"/></linearGradient>
+<linearGradient id="fac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6ECF1"/></linearGradient>
+<pattern id="wins" width="46" height="54" patternUnits="userSpaceOnUse" x="612" y="236"><rect x="6" y="8" width="34" height="38" rx="3" fill="url(#win)"/><rect x="22.5" y="8" width="1.5" height="38" fill="#fff" opacity=".7"/></pattern>
+</defs>
+<rect width="1200" height="640" fill="url(#sky)"/>
+<path d="M0 390 L120 300 L210 340 L330 220 L420 290 L520 230 L640 320 L760 190 L860 260 L960 170 L1080 270 L1200 220 V640 H0Z" fill="url(#m1)"/>
+<path d="M760 190 L790 214 L776 214 L760 206 L748 218 L736 214Z M960 170 L992 198 L975 196 L960 188 L944 200 L934 196Z M330 220 L356 242 L340 240 L330 234 L318 244 L308 240Z" fill="#fff" opacity=".9"/>
+<path d="M0 470 L150 380 L260 420 L400 340 L520 410 L640 360 L760 420 L900 330 L1040 400 L1200 350 V640 H0Z" fill="url(#m2)"/>
+<g>
+<rect x="600" y="216" width="540" height="330" rx="4" fill="url(#fac)"/>
+<rect x="600" y="216" width="540" height="20" fill="#D5DEE5"/>
+<rect x="612" y="236" width="514" height="270" fill="url(#wins)"/>
+<rect x="658" y="290" width="34" height="38" rx="3" fill="#FFE2B8" transform="translate(12 0)"/>
+<rect x="842" y="398" width="34" height="38" rx="3" fill="#FFE2B8" transform="translate(12 0)"/>
+<rect x="980" y="236" width="34" height="38" rx="3" fill="#FFE2B8" transform="translate(12 8)"/>
+<rect x="600" y="506" width="540" height="40" fill="#EEF2F5"/>
+<rect x="820" y="512" width="100" height="34" rx="3" fill="#2B3B4C"/>
+<rect x="808" y="500" width="124" height="8" rx="2" fill="#1D1D1F"/>
+<text x="870" y="230" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="#5D6C78">HOTEL</text>
+</g>
+<path d="M0 560 C300 530 700 540 1200 520 V640 H0Z" fill="#E7EEF2"/>
+<g fill="#4E6A55"><path d="M560 560 l14 -60 l14 60z"/><path d="M1150 552 l16 -70 l16 70z"/><path d="M40 572 l12 -50 l12 50z"/><path d="M1170 560 l10 -40 l10 40z"/></g>
+</svg>
+
+<div class="gnav glass" id="gnav"><span class="logo"><i class="dot"></i>Guestra</span><span class="l">Академия</span><span class="l">Работа</span><span class="l">Компаниям</span><span class="l">Колледжам</span><span class="cta">Начать учиться</span></div>
+
+<div class="hcopy">
+<h1>От первого урока до первой смены</h1>
+<p>Guestra учит работе в отелях и ресторанах на ситуациях из настоящей смены, проверяет навык экзаменом и показывает его работодателям.</p>
+<div class="hbtn"><span class="p">Начать учиться</span><span class="s glass">Я нанимаю</span></div>
+</div>
+
+<div class="chip glass"><i></i><div><b>Гость недоволен номером</b><small>Практика · 6 минут</small></div></div>
+<div class="lens" id="lens" tabindex="0" role="slider" aria-label="Стеклянная линза: двигайте мышью, пальцем или стрелками" aria-valuetext="линза"></div>
+<div class="hint" id="hint">Потяните линзу</div>
+</div>
+<p class="mu sm" style="margin-top:12px" id="note">Пример первого экрана. Иллюстрация временная: на сайте здесь будут фото сцены и экраны приложения.</p>
+</div>
+</header>
+
+<section class="band" id="idea"><div class="w">
+<h2>Одно направление, две части, одна фраза</h2>
+<p class="lead">Guestra — место, где люди учатся работе в отелях и ресторанах, подтверждают навыки и находят работу, где эти навыки видят.</p>
+<div class="grid2">
+<div class="card"><h3>Академия <span class="tag ice">Открываем первой</span></h3>
+<p class="mu">Короткие уроки по стандартам сервиса, практика на ситуациях из смены, экзамен и навыки в профиле. Для отеля — свои стандарты в виде курса и проверка готовности новичка.</p>
+<p class="sm mu">В документе — «Digital Academy». На сайте проще: Академия.</p></div>
+<div class="card"><h3>Работа <span class="tag">В разработке</span></h3>
+<p class="mu">Профиль с подтверждёнными навыками, вакансии отелей и ресторанов, разговор только при взаимном интересе. Имя скрыто, пока человек сам не решит его открыть.</p>
+<p class="sm mu">В документе — «Career Marketplace». В приложении уже называется Guestra Talent.</p></div>
+</div>
+<div class="rows">
+<div class="row"><div>Для кого пишем в первую очередь</div><p class="mu">Для людей: студентов и тех, кто уже работает. Работодатели и колледжи получают свои страницы. Так в документе: развитие отрасли начинается с людей. Платит пока бизнес, поэтому путь «Я нанимаю» виден с первого экрана.</p></div>
+<div class="row"><div>Как говорим о статусе</div><p class="mu">Академия открыта: кнопка ведёт прямо в приложение. Работа — «в разработке», но колода вакансий уже видна в приложении, поэтому показываем её как часть продукта, без обещаний сроков. Так просит документ, и так требует PRD: Talent запускается после того, как найдутся работодатели и кандидаты в одном городе.</p></div>
+<div class="row"><div>География</div><p class="mu">Без слова «Казахстан» в заголовках: документ просит международное позиционирование. Города и примеры местные. Сайт запускаем на русском, английская версия — вторым этапом. Структуру сразу делаем под два языка.</p></div>
+<div class="row"><div>Слоган из документа</div><p class="mu">«Building the future of hospitality talent» — заголовок английской версии и строка в подвале. На русской главной заголовок конкретнее: «От первого урока до первой смены».</p></div>
+</div>
+</div></section>
+
+<section class="band" id="voice" style="background:var(--sf)"><div class="w">
+<h2>Тексты без нейросетевого глянца</h2>
+<p class="lead">Тексты из документа — хороший список смыслов, но на сайте они звучат как у всех. Правило: каждую фразу можно проверить — она называет действие, ситуацию или факт.</p>
+<div class="swap">
+<div class="h">Как было</div><div class="h">Как будет</div>
+<div>Цифровая платформа нового поколения</div><div>Учёба и работа в гостеприимстве в одном профиле</div>
+<div>Единая экосистема возможностей</div><div>Навык, подтверждённый в Академии, сразу виден работодателю</div>
+<div>Персонализированные траектории обучения</div><div>Следующий урок подбирается по ошибкам в практике</div>
+<div>Интеллектуальный подбор карьерных возможностей</div><div>Вакансии, где совпадают город, график и то, что вы уже умеете</div>
+<div>Находите мотивированных специалистов</div><div>Кандидаты, которые прошли практику и сдали экзамен по вашему стандарту</div>
+<div>Искусственный интеллект. Человеческий потенциал.</div><div>AI подсказывает. Решают люди.</div>
+<div>Формировать новое поколение профессионалов</div><div>Чтобы человек на смене знал, что делать, а его рост было видно</div>
+</div>
+<div class="grid3">
+<div class="card"><h3>Голос</h3><p class="mu">На «вы», коротко и тепло. Глагол в кнопке: «Начать учиться», «Пройти практику», «Обсудить пилот». Одна мысль в абзаце.</p></div>
+<div class="card"><h3>Запрещено</h3><p class="mu">«Нового поколения», «экосистема», «уникальный», «революционный», «раскройте потенциал», тройки прилагательных, выдуманные цифры, логотипы партнёров без договора.</p></div>
+<div class="card"><h3>Честность</h3><p class="mu">Сертификат Guestra подтверждает пройденную программу, но это не государственный диплом. Баллы опыта показывают активность, а не квалификацию. Это пишем прямо.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="map"><div class="w">
+<h2>Шесть страниц</h2>
+<p class="lead">Главная ведёт к двум продуктам и двум аудиториям, которые платят. Каждая страница заканчивается одним действием: учащимся — войти в Академию, компаниям и колледжам — оставить заявку.</p>
+<div class="map">
+<div class="pg main"><code>/</code><h3>Главная</h3><p>Что это, как устроено, для кого. Две кнопки: «Начать учиться» и «Я нанимаю».</p></div>
+<div class="pg"><code>/academy</code><h3>Академия</h3><p>Урок, практика, экзамен, профиль навыков. Программы по направлениям.</p></div>
+<div class="pg"><code>/talent</code><h3>Работа</h3><p>Профиль, маска, взаимный интерес. Статус и запись в список.</p></div>
+<div class="pg"><code>/employers</code><h3>Компаниям</h3><p>Адаптация новичков, свои стандарты, проверка готовности, найм. Пилот.</p></div>
+<div class="pg"><code>/education</code><h3>Колледжам и вузам</h3><p>Практический модуль, учебная среда, отчёты, связь с работодателями.</p></div>
+<div class="pg"><code>/about</code><h3>О Guestra</h3><p>Зачем мы это делаем, принципы, контакты.</p></div>
+<div class="pg"><code>/privacy · 404</code><h3>Служебные</h3><p>Политика переписывается: теперь данные учащихся и кандидатов.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="home" style="background:var(--sf)"><div class="w">
+<h2>Главная, блок за блоком</h2>
+<p class="lead">Девять блоков. На каждом экране один авторский момент, остальное — тишина и воздух.</p>
+<div style="margin-top:32px">
+<div class="blk"><div class="nm">Первый экран<small>фото или видео, стекло</small></div><div>
+<p class="q">От первого урока до первой смены</p>
+<p class="mu" style="margin-top:8px">Guestra учит работе в отелях и ресторанах на ситуациях из настоящей смены, проверяет навык экзаменом и показывает его работодателям.</p>
+<p class="vis">Сцена на всю ширину: лучшее фото из приложения (стойка, зал, горы). Поверх неё — два телефона с настоящими экранами Академии в светлой теме: колода вакансий и урок. Сверху стеклянная навигация. Шар-линза — тот же, что маска учащегося в приложении: он медленно плывёт и преломляет картинку под собой.</p></div></div>
+
+<div class="blk"><div class="nm">Две части<small>две большие плитки</small></div><div>
+<p class="q">Учитесь в Академии. Работу найдёт ваш профиль.</p>
+<ul><li><strong style="color:var(--ink)">Академия.</strong> Учёба, похожая на смену. Урок на шесть минут, потом гость пишет вам сам — и вы отвечаете.</li>
+<li><strong style="color:var(--ink)">Работа.</strong> Работодатель видит, что вы умеете, а не только где учились. Скоро.</li></ul></div></div>
+
+<div class="blk"><div class="nm">Путь<small>пять шагов</small></div><div>
+<p class="q">Каждый шаг оставляет след в профиле</p>
+<div class="steps"><span>Урок</span><i>→</i><span>Практика</span><i>→</i><span>Экзамен</span><i>→</i><span class="on">Навык в профиле</span><i>→</i><span>Предложение работы</span></div>
+<p class="vis">При прокрутке шаги загораются по одному, рядом меняется фрагмент интерфейса приложения: плеер, чат с гостем, вопрос экзамена, наклейка навыка, карточка вакансии.</p></div></div>
+
+<div class="blk"><div class="nm">Практика<small>тёмный блок, можно нажать</small></div><div>
+<p class="q">Гость пишет. Отвечаете вы.</p>
+<p class="mu" style="margin-top:8px">Живой мини-тренажёр прямо на главной. Посетитель выбирает ответ и сразу видит разбор. Пример ниже.</p></div></div>
+
+<div class="blk"><div class="nm">AI<small>три факта и граница</small></div><div>
+<p class="q">AI подсказывает. Решают люди.</p>
+<ul><li>Играет гостя в практике: недовольного, торопливого, с ребёнком.</li>
+<li>Подбирает следующий урок по вашим ошибкам.</li>
+<li>Отвечает сотруднику по стандартам его отеля — только из утверждённых документов.</li>
+<li>Не решает, кого нанять. Оценка идёт по открытым критериям, решение принимает работодатель.</li></ul></div></div>
+
+<div class="blk"><div class="nm">Для кого<small>четыре строки, без карточек</small></div><div>
+<ul style="list-style:none;padding:0">
+<li><strong style="color:var(--ink)">Студентам.</strong> Поймите профессию до первой смены и приходите на собеседование с подтверждёнными навыками.</li>
+<li><strong style="color:var(--ink)">Тем, кто уже работает.</strong> Подтвердите то, что умеете, и идите на следующую должность.</li>
+<li><strong style="color:var(--ink)">Компаниям.</strong> Новичок быстрее готов к самостоятельной смене, стандарты одинаковы у всех смен.</li>
+<li><strong style="color:var(--ink)">Колледжам и вузам.</strong> Практика на рабочих ситуациях и выход на работодателей для ваших студентов.</li></ul></div></div>
+
+<div class="blk"><div class="nm">Доверие<small>что подтверждает навык</small></div><div>
+<p class="q">Навык появляется в профиле только после проверки</p>
+<p class="mu" style="margin-top:8px">После экзамена или оценки наставника — по критериям, которые видны заранее. Баллы опыта показывают, сколько вы занимались, но квалификацией не считаются. Сертификат подтверждает программу Guestra и не заменяет государственный диплом.</p></div></div>
+
+<div class="blk"><div class="nm">Зачем<small>миссия, две фразы</small></div><div>
+<p class="q">Отель запоминают по людям на смене</p>
+<p class="mu" style="margin-top:8px">Мы хотим, чтобы эти люди учились быстрее, а их рост было видно — им самим и тем, кто их нанимает.</p></div></div>
+
+<div class="blk"><div class="nm">Финал<small>стекло поверх фото</small></div><div>
+<p class="q">Начните с первого урока</p>
+<p class="mu" style="margin-top:8px">Главная кнопка «Начать учиться» ведёт прямо в приложение Академии. Рядом короткая форма для компаний и колледжей: имя, организация, телефон или почта. Заявка уходит через уже работающий обработчик <code>/api/lead</code>.</p></div></div>
+</div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="w">
+<h2 style="color:#F5F5F7">Гость пишет. Отвечаете вы.</h2>
+<p class="lead">Так блок практики будет работать на главной. Выберите ответ.</p>
+<div class="sim">
+<div class="phone">
+<p class="meta">Telegram · 18:40 · гость, номер 214</p>
+<div class="msg">Добрый вечер. Мы приехали, а номер ещё не готов, хотя заезд с 14:00. С нами ребёнок, все устали.</div>
+<div class="opts" id="opts"></div>
+</div>
+<div class="verdict" id="verdict" aria-live="polite"><p class="q">Разбор появится здесь</p><p class="mu" style="margin-top:10px">Ошибаться можно: в практике нет красных крестов, только разбор и повтор.</p></div>
+</div>
+<p class="mu sm" style="margin-top:16px">Пример сценария. На сайте будут сценарии из программ Академии.</p>
+</div></section>
+
+<section class="band" id="pages"><div class="w">
+<h2>Внутренние страницы</h2>
+<p class="lead">Тот же ритм, что на главной: сцена и заголовок, три-четыре блока по делу, одна форма в конце.</p>
+<div class="rows">
+<div class="row"><div>Академия<br><span class="mu sm" style="font-weight:400">/academy</span></div><div><p class="q" style="font-size:22px">Учёба, похожая на смену</p><p class="mu" style="margin-top:8px">Как устроен урок: видео по главам и вопрос после каждой. Виды практики: переписка, звонок, жалоба, учебная система бронирования. Экзамен и профиль навыков. Программы: служба приёма, ресторан, номерной фонд, передача смены. Отдельный блок для отеля: «Ваши стандарты станут курсом».</p></div></div>
+<div class="row"><div>Работа<br><span class="mu sm" style="font-weight:400">/talent</span></div><div><p class="q" style="font-size:22px">Работодатель видит, что вы умеете</p><p class="mu" style="margin-top:8px">Маска: имя, колледж и контакты скрыты, видны навыки и условия. Взаимный интерес: разговор начинается, только когда «интересно» сказали обе стороны. Условия отдельно от требований: город, график, жильё. Процента совпадения нет. Статус «в разработке» и запись в список.</p></div></div>
+<div class="row"><div>Компаниям<br><span class="mu sm" style="font-weight:400">/employers</span></div><div><p class="q" style="font-size:22px">Новичок готов к смене раньше</p><p class="mu" style="margin-top:8px">Адаптация по ролям. Ваши стандарты: загружаете документ — получаете курс и проверку. Готовность к самостоятельной работе: решает руководитель, система показывает доказательства. Повторяющиеся ошибки и что подтянуть. Найм через Работу. Пилот: одна роль, один–три стандарта, срок и итог фиксируем заранее. Цифры эффекта не обещаем, пока нет пилотов.</p></div></div>
+<div class="row"><div>Колледжам и вузам<br><span class="mu sm" style="font-weight:400">/education</span></div><div><p class="q" style="font-size:22px">Практика до первой практики</p><p class="mu" style="margin-top:8px">Практический модуль к вашей программе. Учебная среда, где можно ошибаться: бронирование, заселение, жалоба, передача смены. Группы, задания, отчёт по навыкам. Выход на работодателей. Решение о зачёте остаётся за учебным заведением. Логотипы вузов — только после договора.</p></div></div>
+<div class="row"><div>О Guestra<br><span class="mu sm" style="font-weight:400">/about</span></div><div><p class="q" style="font-size:22px">Отрасль держится на людях на смене</p><p class="mu" style="margin-top:8px">Почему мы начали с людей. Четыре принципа: проверенное вместо заявленного; приватность по умолчанию; AI подсказывает, решают люди; честный статус каждой функции. Контакты.</p></div></div>
+</div>
+</div></section>
+
+<section class="band" id="design" style="background:var(--sf)"><div class="w">
+<h2>Дизайн: живая картинка, стекло поверх, один шар</h2>
+<p class="lead">Берём систему «Стекло» из приложения Академии, чтобы сайт и продукт выглядели одним целым. Для сайта добавляем крупную типографику и больше воздуха.</p>
+
+<div class="grid2">
+<div class="card"><h3>Цвет</h3>
+<div class="sw">
+<div><b style="background:#F5F5F7"></b><small>Фон #F5F5F7</small></div>
+<div><b style="background:#fff"></b><small>Поверхность</small></div>
+<div><b style="background:#1D1D1F"></b><small>Текст и кнопка</small></div>
+<div><b style="background:#6E6E73"></b><small>Вторичный</small></div>
+<div><b style="background:#5CC8FF"></b><small>Лёд — акцент</small></div>
+<div><b style="background:#000"></b><small>Тёмный блок</small></div>
+</div>
+<p class="mu" style="margin-top:14px">Лёд встречается только там, где что-то заработано или главное: шар, подтверждённый навык, активный шаг. Главная кнопка чёрная. Один тёмный блок на страницу — практика.</p></div>
+<div class="card"><h3>Шрифт</h3>
+<p style="font:700 clamp(36px,4vw,52px)/1 'Inter Tight',sans-serif;letter-spacing:-.045em;margin-top:12px">Первая смена</p>
+<p style="margin-top:12px">Inter Tight — заголовки, 56–96 px на компьютере, плотный трекинг. Inter — текст, 17–19 px. Оба с кириллицей и со своего домена: Inter уже подключён на сайте.</p>
+<p class="mu sm" style="margin-top:8px">Без капслока над заголовками, без градиентного текста, без цветного слова в заголовке.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Стекло в три уровня</h3>
+<p class="mu" style="margin-top:8px;max-width:70ch">Настоящее преломление в браузере работает не везде. Каждый уровень — запасной вариант для следующего, поэтому без стекла сайт не останется ни в одном браузере.</p>
+<div class="lvl">
+<div class="card"><h3>Все браузеры</h3><p class="mu">Размытие и насыщенность фона, блик сверху, тонкая светлая кромка, мягкая тень вниз. Если включено «Уменьшить прозрачность», стекло становится плотной поверхностью.</p></div>
+<div class="card"><h3>Chrome, Edge, Яндекс</h3><p class="mu">Преломление по краю: SVG-карта смещения, рассчитанная под форму элемента, и лёгкое расслоение цвета. Так работает навигация на примере вверху. Safari эту технику пока не поддерживает.</p></div>
+<div class="card"><h3>Шар на первом экране</h3><p class="mu">WebGL-шейдер поверх нашей же картинки. Так преломление видно везде, включая Safari на iPhone. Если WebGL недоступен — статичная картинка.</p></div>
+</div>
+<div class="rows">
+<div class="row"><div>Где стекло</div><p class="mu">Навигация, кнопки поверх фото, подписи шагов, поле ввода в практике, форма записи. Только поверх изображения: если под стеклом нечего размывать, это обычная поверхность. Не больше трёх стеклянных слоёв на экране.</p></div>
+<div class="row"><div>Движение</div><p class="mu">Один авторский момент на экран: плывущий шар, загорающийся путь, ответ в практике. Остальное — короткие переходы 160–240 мс. При «Уменьшить движение» всё статично.</p></div>
+<div class="row"><div>Экраны и фото</div><p class="mu">Главный визуал — настоящие экраны приложения Академии в светлой теме, прежде всего мобильные: колода вакансий, «Это взаимно», урок с главами, практика с гостем, экзамен, профиль с навыками, чат. Снимаем в высоком разрешении и в телефонной рамке, кадры выбираем как для рекламы. Слабые или кривые фото внутри экранов заменяем лучшими из приложения, без чужих брендов и реальных людей.</p></div>
+<div class="row"><div>Иконки</div><p class="mu">Phosphor, как в приложении: линия в обычном состоянии, заливка в активном.</p></div>
+<div class="row"><div>Ориентиры</div><p class="mu">Apple (Liquid Glass, страницы iPhone) — стекло и ритм. Linear, Anthropic, Wispr Flow — сдержанность и короткие тексты. Duolingo — путь вместо каталога. Hosco — связка «учебные заведения + работодатели + люди». Повторяем принципы, не внешний вид.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="code"><div class="w">
+<h2>Что делаем со старым кодом</h2>
+<div class="rows">
+<div class="row"><div>Сохраняем</div><p class="mu">Страницы PMS, CRM, AI, доходов, операций и собственника, их демо-компоненты и данные переезжают в <code>src/legacy/</code> с коротким README. В сборку и навигацию они не попадают, но лежат рядом как контекст.</p></div>
+<div class="row"><div>Используем повторно</div><p class="mu">Vite, React, Tailwind, пререндер каждой страницы, sitemap, OG-картинки, JSON-LD, Worker заявок на Cloudflare, тесты. В форме появится поле «кто вы».</p></div>
+<div class="row"><div>Переадресация</div><p class="mu">Адреса /ai, /crm, /pms, /revenue-management, /operations, /owner, /platform, /integrations, /pricing, /implementation, /updates и /security ведут на главную с кодом 301. /security переедет в /about.</p></div>
+<div class="row"><div>Ветка</div><p class="mu">Новая ветка от <code>main</code>. Октябрьский редизайн старого направления в ветке <code>design/guestra-editorial-system</code> так и не попал в main; оставляем её как есть.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="steps" style="background:var(--sf)"><div class="w">
+<h2>Этапы</h2>
+<div class="ph">
+<div><b>Экраны приложения</b><p class="mu">Съёмка светлой темы на 390 и 1440 px: курсы, практика, колода, взаимность, профиль, чат. Отбор, рамки телефонов, сжатие в WebP</p><em>первым</em></div>
+<div><b>Основа</b><p class="mu">Ветка, перенос в legacy, переадресация, токены, шрифты, компоненты стекла и шара, шапка и подвал</p><em></em></div>
+<div><b>Главная</b><p class="mu">Девять блоков, тренажёр, шар на WebGL, форма</p><em>самая большая часть</em></div>
+<div><b>Академия и Работа</b><p class="mu">Две продуктовые страницы с фрагментами интерфейса приложения</p><em></em></div>
+<div><b>Компаниям, колледжам, о нас</b><p class="mu">Плюс новая политика данных и 404</p><em></em></div>
+<div><b>Запуск</b><p class="mu">Мета-теги, OG, sitemap, заявки. Проверка в Chrome, Safari и Firefox на 1440–360 px, контраст текста на стекле, Lighthouse на телефоне</p><em>деплой — после вашего «да»</em></div>
+</div>
+<div class="rows">
+<div class="row"><div>Нужно уточнить</div><p class="mu">В документе есть «профессиональный английский язык», а PRD Академии говорит: отдельного языкового продукта нет. Пока на сайте его не упоминаем — скажите, если он в планах.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="ask"><div class="w">
+<h2>Решения приняты</h2>
+<div class="grid2">
+<div class="card"><h3>Язык</h3><p class="mu">Сначала русский, английский вторым этапом. Структуру сразу закладываем под два языка.</p></div>
+<div class="card"><h3>Названия</h3><p class="mu">Академия и Работа (Guestra Academy и Guestra Talent), как в приложении.</p></div>
+<div class="card"><h3>Куда ведут кнопки</h3><p class="mu">«Начать учиться» ведёт сразу в приложение Академии. Для компаний и колледжей остаётся форма заявки.</p></div>
+<div class="card"><h3>Визуал</h3><p class="mu">Качественные скриншоты приложения в светлой теме, обязательно мобильные: курсы, мэтчинг, профиль и другие экраны. Слабые фото заменяем лучшими.</p></div>
+</div>
+</div></section>
+
+<footer><div class="w">План сайта guestra.org под направление Академии и Работы. Основа: документ «Будущее индустрии гостеприимства начинается с людей», PRD Guestra Academy v2.1, дизайн-система «Стекло».</div></footer>
+
+<script>
+{
+const stage=document.getElementById('stage'),lens=document.getElementById('lens'),nav=document.getElementById('gnav'),hint=document.getElementById('hint');
+const chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)));
+const reduceT=matchMedia('(prefers-reduced-transparency: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const defs=document.createElementNS(NS,'svg');defs.setAttribute('width','0');defs.setAttribute('height','0');defs.style.position='absolute';document.body.appendChild(defs);
+
+function sd(x,y,w,h,r){const qx=Math.abs(x)-(w/2-r),qy=Math.abs(y)-(h/2-r);return Math.min(Math.max(qx,qy),0)+Math.hypot(Math.max(qx,0),Math.max(qy,0))-r}
+function mapURL(w,h,r,bez){
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const x=i+.5-w/2,y=j+.5-h/2,s=sd(x,y,w,h,r),k=(j*w+i)*4;let dx=0,dy=0;
+  const t=-s/bez;
+  if(t>=0&&t<1){const gx=sd(x+1,y,w,h,r)-sd(x-1,y,w,h,r),gy=sd(x,y+1,w,h,r)-sd(x,y-1,w,h,r),l=Math.hypot(gx,gy)||1;
+   const m=1-Math.sqrt(1-(1-t)**2);dx=gx/l*m;dy=gy/l*m}
+  d[k]=128+dx*127;d[k+1]=128+dy*127;d[k+2]=128;d[k+3]=255}
+ g.putImageData(im,0,0);return c.toDataURL()}
+function filter(id,w,h,r,bez,scale){
+ let f=document.getElementById(id);if(f)f.remove();
+ f=document.createElementNS(NS,'filter');f.id=id;
+ for(const [a,v] of [['x',0],['y',0],['width',w],['height',h],['filterUnits','userSpaceOnUse'],['color-interpolation-filters','sRGB']])f.setAttribute(a,v);
+ const url=mapURL(w,h,r,bez);
+ const ch=[['1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0',scale],['0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0',scale*.94],['0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0',scale*.88]];
+ f.innerHTML=`<feGaussianBlur in="SourceGraphic" stdDeviation="0.7" result="b"/><feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>`+
+  ch.map((c,n)=>`<feDisplacementMap in="b" in2="m" scale="${c[1]}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" type="matrix" values="${c[0]}" result="c${n}"/>`).join('')+
+  `<feBlend in="c0" in2="c1" mode="screen" result="x"/><feBlend in="x" in2="c2" mode="screen"/>`;
+ defs.appendChild(f)}
+function build(){
+ if(!chromium||reduceT)return;
+ const n=nav.getBoundingClientRect(),L=lens.getBoundingClientRect();
+ filter('fNav',Math.round(n.width),Math.round(n.height),Math.round(n.height/2),22,34);
+ filter('fLens',Math.round(L.width),Math.round(L.height),Math.round(L.width/2),58,70);
+ nav.style.setProperty('--rf','url(#fNav) saturate(1.6) brightness(1.06)');
+ lens.style.setProperty('--rf','url(#fLens) saturate(1.5) brightness(1.08)');
+ document.querySelectorAll('.stage .glass:not(#gnav)').forEach(e=>e.style.setProperty('--rf','blur(16px) saturate(1.8)'));
+ stage.classList.add('refract')}
+let pos=innerWidth<700?{x:.75,y:.8}:{x:.8,y:.5};
+function place(){const s=stage.getBoundingClientRect(),w=lens.offsetWidth;
+ const x=Math.min(Math.max(pos.x*s.width-w/2,0),s.width-w),y=Math.min(Math.max(pos.y*s.height-w/2,70),s.height-w);
+ lens.style.left=x+'px';lens.style.top=y+'px'}
+let drag=null;
+lens.addEventListener('pointerdown',e=>{drag={ox:e.clientX-lens.offsetLeft,oy:e.clientY-lens.offsetTop};lens.setPointerCapture(e.pointerId);hint.style.opacity=0});
+lens.addEventListener('pointermove',e=>{if(!drag)return;const s=stage.getBoundingClientRect(),w=lens.offsetWidth;
+ pos.x=(e.clientX-drag.ox+w/2)/s.width;pos.y=(e.clientY-drag.oy+w/2)/s.height;place()});
+lens.addEventListener('pointerup',()=>drag=null);
+lens.addEventListener('keydown',e=>{const k={ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]}[e.key];if(!k)return;e.preventDefault();pos.x+=k[0];pos.y+=k[1];place();hint.style.opacity=0});
+place();build();
+const note=document.getElementById('note');
+if(!chromium)note.textContent+=' В этом браузере стекло показано без преломления — это запасной уровень. Откройте в Chrome, чтобы увидеть преломление по краю.';
+let t;const ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{place();build()},120)});ro.observe(stage);
+
+const opts=[
+ {t:'Извините, уборка задерживается. Подождите, пожалуйста, в лобби.',h:'Гость не знает, сколько ждать',d:'Извинение есть, но нет срока и нет того, что вы сделаете сейчас. Для уставшей семьи «подождите» звучит как «ваша проблема».'},
+ {t:'Простите, это наша ошибка. Номер будет готов через 15 минут, я проверю сам. Пока предлагаю чай в лобби и детский уголок, багаж поднимем за вас.',h:'Сильный ответ',d:'Вы признали ошибку, назвали срок, взяли контроль на себя и подумали о ребёнке. Гость остаётся недоволен задержкой, но доверяет вам.',ok:1},
+ {t:'Заезд гарантирован с 14:00, но иногда бывают задержки. Номер скоро будет.',h:'Звучит как оправдание',d:'Гость слышит, что виноваты обстоятельства. «Скоро» — это не срок. Лучше начать с извинения и конкретного времени.'}];
+const box=document.getElementById('opts'),ver=document.getElementById('verdict');
+box.innerHTML=opts.map((o,i)=>`<button class="opt" type="button" id="opt${i}" aria-pressed="false">${o.t}</button>`).join('');
+box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.id.slice(3),o=opts[i];
+ box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ver.innerHTML=`<p class="q ${o.ok?'ok':''}">${o.h}</p><p class="mu" style="margin-top:10px">${o.d}</p>${o.ok?'':'<p class="mu" style="margin-top:14px">Попробуйте другой ответ.</p>'}`});
+}
+</script>
+</body>
+</html>

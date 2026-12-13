@@ -1,36 +1,30 @@
-"""Генерирует превью для соцсетей (public/og/*.png) и облегчённые иконки из public/logo.png.
+"""Генерирует превью для соцсетей (public/og/*.png) и иконки сайта с шаром «Лёд».
 
-Запуск: python scripts/og.py  (нужен Pillow). Заголовки берутся из списка PAGES ниже,
+Запуск: python scripts/og.py  (нужен Pillow, шрифты Segoe UI из Windows). Заголовки берутся из списка PAGES ниже,
 он повторяет src/routes.tsx. Результат коммитится в репозиторий.
 """
+import math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 OG = PUBLIC / "og"
 FONTS = Path("C:/Windows/Fonts")
+PHOTO = PUBLIC / "media" / "hero-screens.webp"
 
-INK = (13, 19, 33)
-MUTED = (103, 112, 131)
-PRIMARY = (25, 94, 255)
-GRID = (233, 236, 242)
+ICE = (92, 200, 255)
+INK = (29, 29, 31)
+MUTE = (110, 110, 115)
 
 PAGES = {
-    "home": ("PMS · CRM · AI-администратор", "Гостиничная система, где AI доводит обращение до оплаченной брони"),
-    "ai": ("AI-администратор", "Отвечает гостям сразу и доводит разговор до оплаченной брони"),
-    "crm": ("CRM и входящие", "Каждое обращение доходит до брони или закрывается с причиной"),
-    "pms": ("PMS", "PMS, с которой работает весь отель"),
-    "revenue-management": ("Управление доходами", "Цена следует за спросом, а решение остаётся за отелем"),
-    "operations": ("Операции", "Службы знают, что делать. Руководитель видит, что не сделано."),
-    "owner": ("Кабинет собственника", "Выручка, решения команды и состояние отеля в одном окне"),
-    "platform": ("Как работает Guestra", "Одна бронь проходит через всю систему"),
-    "integrations": ("Интеграции", "Каналы, оплаты и данные, с которыми работает Guestra"),
-    "security": ("Безопасность", "Каждый видит своё, каждое изменение на виду"),
-    "implementation": ("Внедрение", "Переход на Guestra без остановки работы отеля"),
-    "pricing": ("Цены", "Стоимость считаем под ваш отель"),
-    "updates": ("Что нового", "Как развивается Guestra"),
-    "privacy": ("Документы", "Политика конфиденциальности"),
+    "home": ("Guestra", "От первого урока до первой смены"),
+    "academy": ("Guestra Academy", "Учёба, похожая на смену"),
+    "talent": ("Guestra · Работа", "Отель видит, что вы умеете"),
+    "employers": ("Guestra · Компаниям", "Новичок готов к смене раньше"),
+    "education": ("Guestra · Колледжам и вузам", "Практика до первой практики"),
+    "about": ("Guestra", "Отрасль держится на людях на смене"),
+    "privacy": ("Guestra", "Политика конфиденциальности"),
 }
 
 
@@ -40,7 +34,14 @@ def font(name: str, size: int) -> ImageFont.FreeTypeFont:
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, width: int) -> list[str]:
     lines, line = [], ""
+    words: list[str] = []
     for word in text.split():
+        # короткие предлоги и союзы не оставляем в конце строки
+        if words and len(words[-1]) <= 2:
+            words[-1] = f"{words[-1]}\u00a0{word}"
+        else:
+            words.append(word)
+    for word in words:
         test = f"{line} {word}".strip()
         if draw.textlength(test, font=fnt) <= width:
             line = test
@@ -51,36 +52,71 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, width: int) -> list[str]:
     return lines
 
 
-def render(slug: str, eyebrow: str, title: str, logo: Image.Image) -> None:
-    img = Image.new("RGB", (1200, 630), "white")
+def orb(size: int) -> Image.Image:
+    """Шар цвета маски: светлый центр, голубая кромка, блик и свечение снизу."""
+    s = size * 4
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    px = img.load()
+    r = s / 2
+    for y in range(s):
+        for x in range(s):
+            dx, dy = (x - r + 0.5) / r, (y - r + 0.5) / r
+            d2 = dx * dx + dy * dy
+            if d2 > 1:
+                continue
+            z = math.sqrt(1 - d2)
+            t = 1 - z
+            k = min(1.0, t * 1.3) ** 1.7
+            base = [244 + (ICE[i] - 244) * k for i in range(3)]
+            glow = max(0.0, dy) ** 1.5 * z * 0.6
+            col = [base[i] * (1 - glow) + ICE[i] * glow for i in range(3)]
+            hx, hy = dx + 0.32, dy + 0.42
+            spec = max(0.0, 1 - math.sqrt(hx * hx + hy * hy) / 0.28)
+            col = [min(255, c + 255 * spec ** 2 * 0.9) for c in col]
+            alpha = 255 if d2 < 0.985 else int(255 * (1 - d2) / 0.015)
+            px[x, y] = (int(col[0]), int(col[1]), int(col[2]), alpha)
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def render(slug: str, eyebrow: str, title: str, photo: Image.Image, mark: Image.Image) -> None:
+    img = photo.copy()
+    # светлая подложка слева под текст, витрина экранов справа
+    fade = Image.new("L", img.size)
+    d = ImageDraw.Draw(fade)
+    for x in range(img.width):
+        v = 1.0 if x < 600 else max(0.0, 1 - (x - 600) / 200)
+        d.line([(x, 0), (x, img.height)], fill=int(255 * v))
+    img = Image.composite(Image.new("RGB", img.size, (245, 245, 247)), img, fade)
     d = ImageDraw.Draw(img)
-    for x in range(0, 1200, 48):
-        d.line([(x, 0), (x, 630)], fill=GRID)
-    for y in range(0, 630, 48):
-        d.line([(0, y), (1200, y)], fill=GRID)
-    # Мягкая подложка под текстом.
-    d.rounded_rectangle([56, 56, 1144, 574], radius=36, fill="white", outline=GRID, width=2)
-
-    img.paste(logo.resize((56, 56), Image.LANCZOS), (104, 100), logo.resize((56, 56), Image.LANCZOS))
-    d.text((176, 104), "Guestra", font=font("segoeuib.ttf", 40), fill=INK)
-
-    d.text((104, 214), eyebrow.upper(), font=font("segoeuib.ttf", 24), fill=PRIMARY)
-    title_font = font("segoeuib.ttf", 60 if len(title) < 60 else 54)
-    y = 258
-    for line in wrap(d, title, title_font, 960)[:3]:
-        d.text((104, y), line, font=title_font, fill=INK)
-        y += 76
-    d.text((104, 520), "guestra.org", font=font("segoeui.ttf", 26), fill=MUTED)
+    img.paste(mark, (72, 64), mark)
+    d.text((72 + 64, 68), eyebrow, font=font("segoeuib.ttf", 30), fill=INK)
+    title_font = font("segoeuib.ttf", 60 if len(title) < 34 else 54)
+    lines = wrap(d, title, title_font, 520)[:4]
+    y = 630 - 92 - len(lines) * (title_font.size + 8)
+    for line in lines:
+        d.text((72, y), line, font=title_font, fill=INK)
+        y += title_font.size + 8
+    d.text((72, 630 - 70), "guestra.org", font=font("segoeui.ttf", 26), fill=MUTE)
     img.save(OG / f"{slug}.png", optimize=True)
 
 
 def main() -> None:
     OG.mkdir(exist_ok=True)
-    logo = Image.open(PUBLIC / "logo.png").convert("RGBA")
+    src = Image.open(PHOTO).convert("RGB")
+    scale = max(1200 / src.width, 630 / src.height) * 1.15
+    photo = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
+    left = photo.width - 1200
+    top = (photo.height - 630) // 2
+    photo = photo.crop((left, top, left + 1200, top + 630))
+    mark = orb(48)
     for slug, (eyebrow, title) in PAGES.items():
-        render(slug, eyebrow, title, logo)
+        render(slug, eyebrow, title, photo, mark)
+    # Иконки: шар на светлом фоне.
     for size, name in [(64, "logo-64.png"), (180, "apple-touch-icon.png"), (32, "favicon-32.png")]:
-        logo.resize((size, size), Image.LANCZOS).save(PUBLIC / name, optimize=True)
+        bg = Image.new("RGBA", (size, size), (245, 245, 247, 255) if size >= 180 else (0, 0, 0, 0))
+        o = orb(int(size * (0.72 if size >= 180 else 0.96)))
+        bg.paste(o, ((size - o.width) // 2, (size - o.height) // 2), o)
+        bg.save(PUBLIC / name, optimize=True)
 
 
 if __name__ == "__main__":
