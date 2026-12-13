@@ -69,7 +69,7 @@ export const PracticeDemo = () => {
         ) : (
           <>
             <p className="font-display text-[26px] font-semibold leading-tight tracking-title text-white sm:text-3xl">Разбор появится здесь</p>
-            <p className="mt-4 text-[17px] leading-relaxed text-night-mute">Ошибаться можно. В практике нет красных крестов: только разбор и ещё одна попытка.</p>
+            <p className="mt-4 text-[17px] leading-relaxed text-night-mute">Оценок здесь нет. Выберите ответ, и мы покажем, как его прочитает гость.</p>
           </>
         )}
       </div>

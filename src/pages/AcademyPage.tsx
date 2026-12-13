@@ -18,15 +18,15 @@ const programs = [
 const AcademyPage = () => (
   <main>
     <PageHero
-      title="Учёба, похожая на смену"
-      lead="Короткие уроки по стандартам сервиса, практика с гостями, экзамен и навыки в профиле. На телефоне между сменами или на компьютере."
+      title="Академия для тех, кто работает с гостями"
+      lead="Короткие уроки по стандартам сервиса, тренажёр переписки с гостем, экзамен и профиль с подтверждёнными навыками. Работает в браузере, на телефоне и на компьютере."
       actions={<StartLearning />}
       media={<PhonePair front={<Phone src={media.phone.learning} alt="Курс в разделе «Учёба»: шаги и прогресс" priority />} back={<Phone src={media.phone.practice} alt="Раздел «Практика»: реальные ситуации смены" priority />} />}
     />
 
     <section className="band pt-0">
       <div className="wrap">
-        <SectionHead title="Один путь вместо каталога" lead="Курс — это шаги по порядку: материал, практика, экзамен. Шар показывает, сколько пройдено, а следующий шаг всегда один." />
+        <SectionHead title="Курс идёт по шагам" lead="Материал, практика, экзамен — по порядку. Шар показывает, сколько пройдено, а следующий шаг всегда один." />
         <Browser src={media.desktop.learning} alt="Раздел «Учёба» на компьютере: текущий курс и все курсы по направлениям" className="mt-14" />
       </div>
     </section>
@@ -34,8 +34,8 @@ const AcademyPage = () => (
     <section className="band bg-white">
       <div className="wrap grid items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
         <div>
-          <h2 className="title">Ошибаться здесь можно</h2>
-          <p className="lead mt-5">Вы разбираете ситуации, с которыми встретитесь на смене, — до того как встретитесь с ними.</p>
+          <h2 className="title">Тренируйтесь на ситуациях из работы</h2>
+          <p className="lead mt-5">Вы разбираете случаи, которые рано или поздно будут на смене, пока за ошибку никто не отвечает.</p>
           <ul className="mt-10 grid gap-3">
             {situations.map((s) => (
               <li key={s} className="rounded-[22px] bg-canvas px-5 py-4 text-[17px] leading-relaxed">
@@ -43,7 +43,7 @@ const AcademyPage = () => (
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[16px] leading-relaxed text-mute">Отвечаете своими словами. В конце — разбор по критериям: что получилось и что поправить.</p>
+          <p className="mt-6 text-[16px] leading-relaxed text-mute">Отвечаете своими словами. В конце разбор по критериям: что сработало и что стоит поправить.</p>
         </div>
         <div className="flex justify-center">
           <Phone src={media.phone.simReply} alt="Учебный диалог с гостьей о номере с видом на озеро" />
@@ -53,7 +53,7 @@ const AcademyPage = () => (
 
     <section className="band">
       <div className="wrap">
-        <SectionHead title="Программы" lead="Начинаем с самого частого в работе отеля и ресторана. Программы добавляются." />
+        <SectionHead title="Программы" lead="Начали с того, что чаще всего встречается в отеле и ресторане. Остальное добавим." />
         <Rows className="mt-12" items={programs} />
       </div>
     </section>
@@ -66,7 +66,7 @@ const AcademyPage = () => (
         </div>
         <div>
           <h2 className="title">Экзамен и профиль</h2>
-          <p className="lead mt-5">Проходной балл и правила видны до начала. После экзамена навык отмечается в профиле как подтверждённый.</p>
+          <p className="lead mt-5">Проходной балл и правила известны заранее. Сдали — навык отмечается в профиле как подтверждённый.</p>
           <p className="mt-6 text-[17px] leading-relaxed text-mute">
             Сертификат Guestra подтверждает пройденную программу. Это не государственный диплом: признание квалификации — отдельная процедура.
           </p>
@@ -77,9 +77,9 @@ const AcademyPage = () => (
     <section className="band bg-white">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
         <div>
-          <h2 className="title">Ваши стандарты — в курс</h2>
+          <h2 className="title">Для отелей и ресторанов: ваши регламенты как курс</h2>
           <p className="lead mt-5">
-            Для отеля или ресторана: загружаете свой регламент, Академия делает из него урок и проверку. Руководитель видит, кто готов к самостоятельной смене.
+            Загрузите свой регламент — Академия сделает из него урок и проверку. Руководитель увидит, кто готов к самостоятельной смене.
           </p>
         </div>
         <div className="lg:justify-self-end">
