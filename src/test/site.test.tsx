@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../App";
@@ -36,10 +36,32 @@ describe("routes", () => {
   });
 
   it("sends «Начать учиться» straight to the Academy app", () => {
-    renderAt("/");
+    renderAt("/academy");
     const links = screen.getAllByRole("link", { name: /Начать учиться/ });
     expect(links.length).toBeGreaterThan(1);
     links.forEach((a) => expect(a).toHaveAttribute("href", APP_URL));
+  });
+
+  it("home offers three separate paths, each to its own page", () => {
+    renderAt("/");
+    const main = screen.getByRole("main");
+    for (const [name, href] of [["Об Академии", "/academy"], ["О Работе", "/talent"], ["Для партнёров", "/partners"]] as const) {
+      expect(within(main).getByRole("link", { name: new RegExp(name) })).toHaveAttribute("href", href);
+    }
+  });
+
+  it("keeps partner content off learner and job-seeker pages", () => {
+    for (const p of ["/academy", "/talent"]) {
+      const { container, unmount } = renderAt(p);
+      expect(container.querySelector("#contact")).toBeNull();
+      unmount();
+    }
+  });
+
+  it("partner hub links to hotels and to colleges", () => {
+    renderAt("/partners");
+    expect(screen.getByRole("link", { name: /Для отелей и ресторанов/ })).toHaveAttribute("href", "/employers");
+    expect(screen.getByRole("link", { name: /Для колледжей и вузов/ })).toHaveAttribute("href", "/education");
   });
 
   it("marks Talent as in development", () => {

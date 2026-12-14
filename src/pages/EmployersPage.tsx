@@ -1,6 +1,6 @@
 import { ButtonLink, Browser, Rows, SectionHead } from "@/components/site/ui";
 import { APP_URL, media } from "@/lib/site";
-import { ContactSection, PageHero } from "./shared";
+import { ContactSection, PageHero, PartnerSwitch } from "./shared";
 
 const rows = [
   { title: "Адаптация по ролям", text: "Новый администратор проходит свой путь: стандарты, практика, экзамен. Наставник не объясняет одно и то же каждому новичку." },
@@ -20,6 +20,8 @@ const pilot = [
 const EmployersPage = () => (
   <main>
     <PageHero
+      audience="partner"
+      audienceLabel="Партнёрам · Отелям и ресторанам"
       title="Быстрее вводите новичков в работу"
       lead="Обучение по ролям, ваши регламенты в виде курса и проверка готовности к смене. Системы, в которых отель уже работает, менять не нужно."
       actions={
@@ -59,6 +61,8 @@ const EmployersPage = () => (
         </ol>
       </div>
     </section>
+
+    <PartnerSwitch current="employer" />
 
     <ContactSection intent="employer" title="Обсудим пилот" lead="Расскажите о вашем отеле или ресторане. Ответим в течение рабочего дня." />
   </main>

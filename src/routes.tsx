@@ -1,6 +1,7 @@
 import Home from "./pages/Home";
 import AcademyPage from "./pages/AcademyPage";
 import TalentPage from "./pages/TalentPage";
+import PartnersPage from "./pages/PartnersPage";
 import EmployersPage from "./pages/EmployersPage";
 import EducationPage from "./pages/EducationPage";
 import AboutPage from "./pages/AboutPage";
@@ -21,7 +22,7 @@ export const siteRoutes: SiteRoute[] = [
   {
     path: "/",
     title: "Guestra — обучение и работа в гостеприимстве",
-    description: "Академия для работы в отелях и ресторанах: уроки, тренажёр переписки с гостем, экзамен и профиль с подтверждёнными навыками. Вакансии — для тех, кто прошёл обучение.",
+    description: "Выберите свой путь: учиться работе в отелях и ресторанах, искать работу по подтверждённым навыкам или стать партнёром — отелем, рестораном, колледжем, вузом.",
     element: <Home />,
     priority: 1,
   },
@@ -38,6 +39,13 @@ export const siteRoutes: SiteRoute[] = [
     description: "Профиль с подтверждёнными навыками, вакансии отелей и ресторанов, скрытое имя до вашего решения и чат только при взаимном интересе.",
     element: <TalentPage />,
     priority: 0.8,
+  },
+  {
+    path: "/partners",
+    title: "Партнёрам: отелям, ресторанам, колледжам и вузам — Guestra",
+    description: "Guestra для тех, кто обучает и нанимает: подготовка новых сотрудников отелей и ресторанов и тренажёр для студентов колледжей и вузов гостиничного дела.",
+    element: <PartnersPage />,
+    priority: 0.9,
   },
   {
     path: "/employers",

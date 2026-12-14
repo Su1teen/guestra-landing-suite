@@ -9,12 +9,20 @@ export interface NavItem {
 }
 
 export const mainNav: NavItem[] = [
-  { label: "Академия", href: "/academy" },
-  { label: "Работа", href: "/talent" },
-  { label: "Компаниям", href: "/employers" },
-  { label: "Колледжам", href: "/education" },
+  { label: "Учиться", href: "/academy" },
+  { label: "Работать", href: "/talent" },
+  { label: "Партнёрам", href: "/partners" },
   { label: "О нас", href: "/about" },
 ];
+
+export type AudienceId = "learn" | "work" | "partner";
+
+/** Три пути посетителя. У каждого своя страница, свой тон и свой набор действий. */
+export const audiences: Record<AudienceId, { label: string; short: string; href: string; promise: string; dot: string }> = {
+  learn: { label: "Хочу учиться", short: "Учиться", href: "/academy", promise: "Уроки, тренажёр переписки с гостем и экзамен. Навык отмечается в профиле.", dot: "bg-ice" },
+  work: { label: "Хочу работать", short: "Работать", href: "/talent", promise: "Профиль с подтверждёнными навыками и вакансии отелей и ресторанов.", dot: "bg-[#E8B27A]" },
+  partner: { label: "Я партнёр", short: "Партнёрам", href: "/partners", promise: "Отелям и ресторанам: обучение новичков. Колледжам и вузам: тренажёр для студентов.", dot: "bg-ink" },
+};
 
 /** Картинки сайта: настоящие экраны приложения Академии (светлая тема) и фото из его библиотеки. */
 export const media = {

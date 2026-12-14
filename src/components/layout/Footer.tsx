@@ -3,8 +3,8 @@ import { APP_URL, CONTACT_EMAIL } from "@/lib/site";
 import { Logo } from "@/components/site/ui";
 
 const columns = [
-  { title: "Платформа", links: [{ label: "Академия", href: "/academy" }, { label: "Работа", href: "/talent" }, { label: "Открыть приложение", href: APP_URL }] },
-  { title: "Для кого", links: [{ label: "Компаниям", href: "/employers" }, { label: "Колледжам и вузам", href: "/education" }] },
+  { title: "Учиться и работать", links: [{ label: "Академия", href: "/academy" }, { label: "Работа", href: "/talent" }, { label: "Открыть приложение", href: APP_URL }] },
+  { title: "Партнёрам", links: [{ label: "Отелям и ресторанам", href: "/employers" }, { label: "Колледжам и вузам", href: "/education" }] },
   { title: "Guestra", links: [{ label: "О нас", href: "/about" }, { label: "Политика конфиденциальности", href: "/privacy" }] },
 ];
 

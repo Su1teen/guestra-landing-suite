@@ -1,4 +1,4 @@
-import { Browser, Phone, SoonTag, StartLearning, TextLink } from "@/components/site/ui";
+import { Browser, Phone, SoonTag, StartLearning } from "@/components/site/ui";
 import { media } from "@/lib/site";
 import { FinalCTA, PageHero, PhonePair } from "./shared";
 
@@ -15,6 +15,8 @@ const Split = ({ title, text, image, flip }: { title: string; text: string; imag
 const TalentPage = () => (
   <main>
     <PageHero
+      audience="work"
+      audienceLabel="Для тех, кто ищет работу"
       tag={<SoonTag />}
       title="Работа в отеле по подтверждённым навыкам"
       lead="Профиль с навыками, вакансии отелей и ресторанов и чат, который открывается, только если интересно обоим."
@@ -54,14 +56,16 @@ const TalentPage = () => (
         <div className="grid gap-5 text-[18px] leading-relaxed text-mute">
           <p>Работу открываем по городам, там, где уже есть отели с вакансиями и подготовленные кандидаты. Иначе вакансий будет мало, а откликов много.</p>
           <p>Пока можно учиться в Академии: подтверждённые навыки сохранятся в профиле и станут видны, когда Работа заработает в вашем городе.</p>
-          <TextLink to="/employers" className="mt-2">
-            Вы нанимаете? Страница для компаний
-          </TextLink>
         </div>
       </div>
     </section>
 
-    <FinalCTA />
+    <FinalCTA
+      current="work"
+      title="Подготовьте профиль до открытия вакансий"
+      lead="Пройдите уроки и экзамен в Академии: подтверждённые навыки сохранятся в профиле, и его увидят отели, когда Работа откроется в вашем городе."
+      actions={<StartLearning>Начать с Академии</StartLearning>}
+    />
   </main>
 );
 

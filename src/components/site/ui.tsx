@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, audiences, type AudienceId } from "@/lib/site";
 
 export const Logo = ({ className, light }: { className?: string; light?: boolean }) => (
   <span className={cn("flex items-center gap-2", className)}>
@@ -105,3 +105,14 @@ export const Rows = ({ items, className }: { items: { title: ReactNode; text: Re
     ))}
   </dl>
 );
+
+/** Метка над заголовком: для кого эта страница. Ведёт в начало своего раздела. */
+export const AudienceTag = ({ id, children, to }: { id: AudienceId; children?: ReactNode; to?: string }) => {
+  const a = audiences[id];
+  return (
+    <Link to={to ?? a.href} className="tag gap-2 bg-white text-ink hover:bg-white/70">
+      <span className={cn("h-2 w-2 rounded-full", a.dot)} aria-hidden />
+      {children ?? a.short}
+    </Link>
+  );
+};

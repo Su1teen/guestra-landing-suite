@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { APP_URL, mainNav } from "@/lib/site";
+import { APP_URL, CONTACT_EMAIL, mainNav } from "@/lib/site";
 import { useLiquidGlass } from "@/components/glass/liquidGlass";
 import { Logo } from "@/components/site/ui";
 
@@ -17,6 +17,9 @@ export const Navbar = () => {
   useLiquidGlass(panel, { bezel: 24, scale: 30, blur: 6, enabled: open });
 
   useEffect(() => setOpen(false), [pathname]);
+
+  /** Кнопка справа подстраивается под раздел: партнёрам не предлагаем «Начать учиться». */
+  const partnerSection = /^\/(partners|employers|education)/.test(pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -47,8 +50,8 @@ export const Navbar = () => {
             </NavLink>
           ))}
         </nav>
-        <a href={APP_URL} className="btn btn-dark ml-2 h-[42px] px-5 text-[15px]">
-          Начать учиться
+        <a href={partnerSection ? `mailto:${CONTACT_EMAIL}` : APP_URL} className="btn btn-dark ml-2 h-[42px] px-5 text-[15px]">
+          {partnerSection ? "Написать нам" : "Начать учиться"}
         </a>
         <button
           ref={toggle}
